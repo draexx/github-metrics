@@ -43,6 +43,12 @@ echo "Image tag: $METRICS_TAG"
 # Image name
 # Official action
 if [[ $METRICS_SOURCE == "lowlighter" ]]; then
+  METRICS_IMAGE_NAME=ghcr.io/lowlighter/metrics
+# Forked action with published images
+elif [[ $METRICS_SOURCE == draexx* ]]; then
+  METRICS_IMAGE_NAME=ghcr.io/draexx/github-metrics
+fi
+if [[ ! -z $METRICS_IMAGE_NAME ]]; then
   # Use registry with pre-built images
   if [[ ! $METRICS_USE_PREBUILT_IMAGE =~ ^([Ff]alse|[Oo]ff|[Nn]o|0)$ ]]; then
     # Is released version
@@ -54,7 +60,7 @@ if [[ $METRICS_SOURCE == "lowlighter" ]]; then
       METRICS_TAG="$METRICS_TAG-beta"
       echo "Image tag (updated): $METRICS_TAG"
     fi
-    METRICS_IMAGE=ghcr.io/lowlighter/metrics:$METRICS_TAG
+    METRICS_IMAGE=$METRICS_IMAGE_NAME:$METRICS_TAG
     echo "Using pre-built version $METRICS_TAG, will pull docker image from GitHub registry"
     if ! docker image pull $METRICS_IMAGE; then
       echo "Failed to fetch docker image from GitHub registry, will rebuild it locally"
@@ -65,7 +71,7 @@ if [[ $METRICS_SOURCE == "lowlighter" ]]; then
     echo "Using an unreleased version ($METRICS_VERSION)"
     METRICS_IMAGE=metrics:$METRICS_VERSION
   fi
-# Forked action
+# Other forked action
 else
   echo "Using a forked version"
   METRICS_IMAGE=metrics:forked-$METRICS_VERSION

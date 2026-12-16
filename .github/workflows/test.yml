@@ -2,7 +2,7 @@ name: Build, test and analyze
 
 on:
   pull_request:
-    branches: [ master ]
+    branches: [ maintained ]
   workflow_call:
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - name: Setup NodeJS
         uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 24
       - name: Setup metrics
         run: npm ci
       - name: Check contributions requirements
@@ -42,14 +42,14 @@ jobs:
           npm install -g dprint
           mkdir -v -p /home/runner/.cache/dprint/cache
           npx dprint fmt --config .github/config/dprint.json
-      - name: Build lowlighter/metrics:${{ github.head_ref || 'master' }}
+      - name: Build github-metrics:${{ github.head_ref || 'maintained' }}
         env:
-          GIT_REF: ${{ github.head_ref || 'master' }}
-        run: docker build -t lowlighter/metrics:$(echo $GIT_REF | sed 's/[^a-z]/-/g') .
+          GIT_REF: ${{ github.head_ref || 'maintained' }}
+        run: docker build -t github-metrics:$(echo $GIT_REF | sed 's/[^a-z]/-/g') .
       - name: Run tests
         env:
-          GIT_REF: ${{ github.head_ref || 'master' }}
-        run: docker run --rm --entrypoint="" lowlighter/metrics:$(echo $GIT_REF | sed 's/[^a-z]/-/g') npm run test-metrics
+          GIT_REF: ${{ github.head_ref || 'maintained' }}
+        run: docker run --rm --entrypoint="" github-metrics:$(echo $GIT_REF | sed 's/[^a-z]/-/g') npm run test-metrics
 
   # Run CodeQL on branch
   analyze:

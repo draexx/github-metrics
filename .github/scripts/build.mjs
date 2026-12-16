@@ -101,7 +101,7 @@ if (mode === "publish") {
     .addConfig("user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     .add([...staged])
     .commit("ci: auto-regenerate files")
-    .push("origin", "master")
+    .push("origin", "maintained")
   console.log(gitted)
 }
 console.log("Success!")
@@ -176,7 +176,7 @@ function testcase(name, env, args) {
 
   if (env === "prod") {
     result.if = "${{ success() || failure() }}"
-    result.uses = "lowlighter/metrics@master"
+    result.uses = "draexx/github-metrics@maintained"
     Object.assign(result.with, {output_action: "none", delay: 120})
 
     for (const {property, value} of [{property: "user", value: "lowlighter"}, {property: "plugins_errors_fatal", value: "yes"}]) {
