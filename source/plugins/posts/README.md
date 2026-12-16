@@ -46,14 +46,13 @@
     <td rowspan="2"><p>External source</p>
 <ul>
 <li><code>dev.to</code>: <a href="https://dev.to">dev.to</a></li>
-<li><code>hashnode</code>: <a href="https://hashnode.com">hashnode.com</a></li>
 </ul>
 <img width="900" height="1" alt=""></td>
   </tr>
   <tr>
     <td nowrap="nowrap"><b>type:</b> <code>string</code>
 <br>
-<b>allowed values:</b><ul><li>dev.to</li><li>hashnode</li></ul></td>
+<b>allowed values:</b><ul><li>dev.to</li></ul></td>
   </tr>
   <tr>
     <td nowrap="nowrap"><h4><code>plugin_posts_user</code></h4></td>

@@ -24,12 +24,10 @@ inputs:
       External source
 
       - `dev.to`: [dev.to](https://dev.to)
-      - `hashnode`: [hashnode.com](https://hashnode.com)
     type: string
     default: ""
     values:
       - dev.to
-      - hashnode
 
   plugin_posts_user:
     description: |

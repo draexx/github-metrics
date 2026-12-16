@@ -21,14 +21,6 @@ export default async function({login, data, imports, q, queries, account}, {enab
         link = `https://dev.to/${user}`
         break
       }
-      //Hashnode
-      case "hashnode": {
-        posts = (await imports.axios.post("https://api.hashnode.com", {query: queries.posts.hashnode({user})}, {headers: {"Content-type": "application/json"}})).data.data.user.publication.posts.map((
-          {title, brief: description, dateAdded: date, coverImage: image, slug},
-        ) => ({title, description, date, image, link: `https://hashnode.com/post/${slug}`}))
-        link = `https://hashnode.com/@${user}`
-        break
-      }
       //Unsupported
       default:
         throw {error: {message: `Unsupported source "${source}"`}}
